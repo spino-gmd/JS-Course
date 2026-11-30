@@ -26,10 +26,8 @@ section {
     background-color: #ffffff;
     margin: auto;
     padding: 30px;
-    
-    height: 70%;
-    width: 70%;
-    min-width: 500px;
+    height: 50%;
+    width: 50%;
     border-radius: 12px;
     box-shadow: 5px 5px #0000008a
 }
@@ -39,10 +37,13 @@ section {
 }
 
 #time-photo img {
-    max-height: 40%;
-    max-width: 40%;
+    border-radius: 50%;
+    width: 300px;
+    height: 300px;
 }
 
 footer {
     text-align: center;
+    font-style: italic;
+    color: #ffffff
 }
