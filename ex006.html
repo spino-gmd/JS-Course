@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta http-equiv="X-UA-Compatible" content="ie=edge">
+        <title>Document</title>
+    </head>
+
+    <style>
+        #interact {
+            background-color: green;
+            width: 150px;
+            height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+
+    <body>
+        <div id = "interact">
+            Interact here ...
+        </div>
+    </body>
+
+    <script>
+        var a = document.getElementById('interact')
+        a.addEventListener('click', size)
+        a.addEventListener('mouseenter',hover)
+        a.addEventListener('mouseout',un_hover)
+
+        var turn = false;
+        function size() {
+            var a = document.getElementById('interact')
+            if (turn === false){
+            a.style.height = '300px'
+            a.style.width = '300px' 
+            a.innerHTML = 'You clicked! <br> Press again!'
+            a.style.background = 'red'
+            turn = true
+            }else{
+                a.style.height = '150px'
+                a.style.width = '150px'
+                a.innerHTML = 'Nice!'
+                a.style.background = 'green'
+            turn = false
+            }
+        }
+
+        function hover() {
+            var a = document.getElementById('interact')
+            a.innerHTML = 'Hovering...'
+        }
+
+        function un_hover() {
+            var a = document.getElementById('interact')
+            a.innerHTML = 'Stopped hovering!'
+        }
+        
+    </script>
+    </html>
