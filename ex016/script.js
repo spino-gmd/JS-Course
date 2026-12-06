@@ -1,22 +1,37 @@
-function interact() {
+function count() {
 
-var msg = document.querySelector('#hour-message span')
-var pic = document.querySelector('#time-photo img')
-var time = new Date()
-var hour = time.getHours()
+let beg = document.getElementById('txt-b')
+    let end = document.getElementById('txt-e')
+    let step = document.getElementById('txt-s')
+    let res = document.getElementById('final-res')
 
-msg.innerHTML = `Agora são ${hour} horas`
+    if(beg.value.length == 0 || end.value.length == 0 || step.value.length == 0){
+        res.innerHTML = 'Impossível contar!'
+        alert('Erro: Faltam dados!')
+    }else{
+        res.innerHTML = 'Contando: <br>'
+        let b = Number(beg.value)
+        let e = Number(end.value)
+        let s = Number(step.value)
 
-if(hour >= 5 && hour < 12) {
-    pic.src = 'assets/day-photo.jpeg'
-    document.body.style.background = '#f5cd1a'
-} else if(hour >= 12 && hour < 18){
-    pic.src = 'assets/evening-photo.jpeg'
-    document.body.style.background = '#25e2d2'
-} else {
-    pic.src = 'assets/night-photo.jpeg'
-    document.body.style.background = '#050c38'
-}
+        if(s <= 0){
+            alert('Erro: Passo inválido! Convertido em 1 por vez.')
+            s = 1
+        }
+
+        if(b < e){
+        for(let i = b; i <= e;i += s){
+            res.innerHTML += `${i} \u{1F449}`
+        }
+        res.innerHTML += `\u{1F3C1}`
+
+        }else{
+            for(let i = b; i >= e;i -= s){
+            res.innerHTML += `${i} \u{1F449}`
+        }
+            res.innerHTML += `\u{1F3C1}`
+        }
+    }
 
 }
 
