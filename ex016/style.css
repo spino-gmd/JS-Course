@@ -32,16 +32,6 @@ section {
     box-shadow: 5px 5px #0000008a
 }
 
-#hour-message {
-    margin-bottom: 10px;
-}
-
-#time-photo img {
-    border-radius: 50%;
-    width: 300px;
-    height: 300px;
-}
-
 footer {
     text-align: center;
     font-style: italic;

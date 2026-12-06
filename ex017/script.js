@@ -1,22 +1,21 @@
-function interact() {
+function generate() {
+    let num = document.getElementById('initial-num')
+    let tab = document.getElementById('tab-sel')
+    let msg = document.querySelector('#final-res p')
 
-var msg = document.querySelector('#hour-message span')
-var pic = document.querySelector('#time-photo img')
-var time = new Date()
-var hour = time.getHours()
-
-msg.innerHTML = `Agora são ${hour} horas`
-
-if(hour >= 5 && hour < 12) {
-    pic.src = 'assets/day-photo.jpeg'
-    document.body.style.background = '#f5cd1a'
-} else if(hour >= 12 && hour < 18){
-    pic.src = 'assets/evening-photo.jpeg'
-    document.body.style.background = '#25e2d2'
-} else {
-    pic.src = 'assets/night-photo.jpeg'
-    document.body.style.background = '#050c38'
-}
-
+    if(Number(num.value.length) == 0){
+        alert('Erro: Por favor selecione um número!')
+    }else{
+        msg.innerHTML = 'Tabuada gerada!'
+        let n = Number(num.value)
+        let i = 1
+        while(i <= 10){
+            let opt = document.createElement('option')
+            opt.text = `${n} * ${i} = ${n * i}`
+            opt.value = `tab${i}`
+            tab.appendChild(opt)
+            i++
+        }
+    }
 }
 
